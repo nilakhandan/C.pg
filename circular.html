@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Circular Queue Program</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Circular Queue in C</h2>
+  <pre id="code">#include &lt;stdio.h&gt;
+#define SIZE 5
+int queue[SIZE], front=-1, rear=-1;
+int isFull(){return (front==(rear+1)%SIZE);}
+int isEmpty(){return (front==-1);}
+void enqueue(int val){if(isFull()){printf("Overflow\n"); return;} if(front==-1) front=0; rear=(rear+1)%SIZE; queue[rear]=val;}
+void dequeue(){if(isEmpty()){printf("Underflow\n"); return;} if(front==rear) front=rear=-1; else front=(front+1)%SIZE;}
+void display(){if(isEmpty()){printf("Queue Empty\n"); return;} int i=front; while(1){printf("%d ",queue[i]); if(i==rear) break; i=(i+1)%SIZE;} printf("\n");}
+int main(){enqueue(10); enqueue(20); enqueue(30); display(); dequeue(); display(); return 0;}
+  </pre>
+  <button onclick="copyCode()">Copy Code</button>
+  <script>
+  function copyCode(){const code=document.getElementById("code").innerText; navigator.clipboard.writeText(code).then(()=>{alert("Code copied!");});}
+  </script>
+</body>
+</html>

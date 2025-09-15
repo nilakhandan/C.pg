@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Postfix Program</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Postfix Evaluation in C</h2>
+  <pre id="code">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#define SIZE 100
+int stack[SIZE], top=-1;
+void push(int val){stack[++top]=val;}
+int pop(){if(top==-1) return -1; return stack[top--];}
+int evaluatePostfix(char* exp){int i=0; while(exp[i]!='\0'){if(isdigit(exp[i])){push(exp[i]-'0');}else{int val2=pop(); int val1=pop(); switch(exp[i]){case '+': push(val1+val2); break; case '-': push(val1-val2); break; case '*': push(val1*val2); break; case '/': push(val1/val2); break;}} i++;} return pop();}
+int main(){char exp[]="231*+9-"; printf("Postfix Evaluation: %d\n", evaluatePostfix(exp)); return 0;}
+  </pre>
+  <button onclick="copyCode()">Copy Code</button>
+  <script>
+  function copyCode(){const code=document.getElementById("code").innerText; navigator.clipboard.writeText(code).then(()=>{alert("Code copied!");});}
+  </script>
+</body>
+</html>

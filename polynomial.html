@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Polynomial Program</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Polynomial Addition in C</h2>
+  <pre id="code">#include &lt;stdio.h&gt;
+int main(){int deg1,deg2,i; int poly1[10],poly2[10],sum[10]; printf("Enter degree of first polynomial: "); scanf("%d",&deg1); printf("Enter coefficients: "); for(i=0;i&lt;=deg1;i++) scanf("%d",&poly1[i]); printf("Enter degree of second polynomial: "); scanf("%d",&deg2); printf("Enter coefficients: "); for(i=0;i&lt;=deg2;i++) scanf("%d",&poly2[i]); int maxDeg=deg1&gt;deg2?deg1:deg2; for(i=0;i&lt;=maxDeg;i++){int c1=i&lt;=deg1?poly1[i]:0; int c2=i&lt;=deg2?poly2[i]:0; sum[i]=c1+c2;} printf("Sum: "); for(i=0;i&lt;=maxDeg;i++) printf("%d ",sum[i]); printf("\n"); return 0;}
+  </pre>
+  <button onclick="copyCode()">Copy Code</button>
+  <script>
+  function copyCode(){const code=document.getElementById("code").innerText; navigator.clipboard.writeText(code).then(()=>{alert("Code copied!");});}
+  </script>
+</body>
+</html>
